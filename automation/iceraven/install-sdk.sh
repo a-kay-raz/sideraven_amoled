@@ -12,8 +12,11 @@ echo "85435445a95c234340d05367a999a69d7b46701c" >> licenses/android-sdk-license
 if [ ! -e cmdline-tools ] ; then
     mkdir -p cmdline-tools
     pushd cmdline-tools
-    wget --quiet "$(curl -s https://developer.android.com/studio | grep -oP "https://dl.google.com/android/repository/commandlinetools-linux-[0-9]+_latest.zip")"
-    unzip commandlinetools-linux-*_latest.zip
+    # Google dropped the version number from the download name; the old
+    # scrape of developer.android.com/studio matched nothing and wget
+    # silently downloaded nothing. Use the stable direct URL.
+    wget --quiet "https://dl.google.com/android/repository/commandlinetools-linux_latest.zip"
+    unzip commandlinetools-linux_latest.zip
     mv cmdline-tools tools
     popd
 fi
