@@ -545,6 +545,10 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
 
                     if (savedInstanceState == null && shouldShowOnboarding) {
                         navHost.navController.navigate(NavGraphDirections.actionGlobalOnboarding())
+                    } else if (savedInstanceState == null) {
+                        // SIDERAVEN-HOOK: the first-run tour and the update notes after the splash.
+                        pt.dweep.sideraven.SideravenTour.maybeShow(this)
+                        pt.dweep.sideraven.SideravenWhatsNew.maybeShow(this)
                     }
                 },
             )
@@ -1336,6 +1340,8 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // SIDERAVEN-HOOK: Ctrl+Tab / Ctrl+Shift+Tab cycle tabs; Alt+Left/Right navigate history.
+        if (pt.dweep.sideraven.BrowserKeyboard.handle(this, event)) return true
         // SIDERAVEN-HOOK: Sidebar keyboard shortcuts (Ctrl+Shift+S, Ctrl+1..9, Ctrl+Alt+Left/Right)
         if (pt.dweep.sideraven.SidebarKeyboard.handle(event)) return true
         // The KEYCODE_MENU event is handled here instead of onKeyDown or onKeyUp because
